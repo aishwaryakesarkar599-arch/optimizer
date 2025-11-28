@@ -1,0 +1,17 @@
+{
+  "factories": [
+    {"name":"F1", "capacity":100, "prod_cost":8},
+    {"name":"F2", "capacity":80,  "prod_cost":9},
+    {"name":"F3", "capacity":120, "prod_cost":7.5}
+  ],
+  "customers": [
+    {"name":"C1", "demand":80},
+    {"name":"C2", "demand":120},
+    {"name":"C3", "demand":70}
+  ],
+  "shipping_costs": {
+    "F1": {"C1":2.5, "C2":3.0, "C3":2.0},
+    "F2": {"C1":3.2, "C2":2.8, "C3":3.5},
+    "F3": {"C1":2.0, "C2":2.5, "C3":2.2}
+  }
+}

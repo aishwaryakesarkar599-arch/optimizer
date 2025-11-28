@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Optimization</title>
+</head>
+<body>
+    <h2>Product Mix Optimization</h2>
+
+    <label>Profit per unit (A): </label>
+    <input id="pA" value="40"><br><br>
+
+    <label>Profit per unit (B): </label>
+    <input id="pB" value="30"><br><br>
+
+    <label>Machine Hours Available: </label>
+    <input id="mh" value="100"><br><br>
+
+    <label>Labor Hours Available: </label>
+    <input id="lh" value="120"><br><br>
+
+    <button onclick="runOptimization()">Run Optimization</button>
+
+    <h3>Result:</h3>
+    <pre id="output"></pre>
+
+    <script>
+        async function runOptimization() {
+            const data = {
+                profit_A: parseFloat(document.getElementById("pA").value),
+                profit_B: parseFloat(document.getElementById("pB").value),
+                machine_hours: parseFloat(document.getElementById("mh").value),
+                labor_hours: parseFloat(document.getElementById("lh").value),
+
+                machine_A: 2,
+                machine_B: 1,
+                labor_A: 3,
+                labor_B: 2
+            };
+
+            const response = await fetch("/optimize", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            document.getElementById("output").innerText =
+                JSON.stringify(result, null, 2);
+        }
+    </script>
+</body>
+</html>
